@@ -1,0 +1,16 @@
+# data, weights and per-image outputs are not shared
+*.pt
+*.pth
+*.ckpt
+*.png
+*.jpg
+*.jpeg
+*.tif
+predictions/
+paired_tests_output/
+Saved_Models/
+Ablation_Study/
+.ipynb_checkpoints/
+__pycache__/
+kaggle.json
+.env
