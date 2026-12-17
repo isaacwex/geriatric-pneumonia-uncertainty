@@ -1,0 +1,7 @@
+group_folder,primary_target_y,weak_target_u,chestxray8_labels,chexpert_labels
+Pneumonia_Infectious,1,1,Pneumonia,Pneumonia
+Weakly_Supervised_Uncertain,0,2,"Consolidation; Edema; Infiltration","Consolidation; Edema"
+Pleural_Extrapulmonary_Volume_Disease,0,0,"Atelectasis; Effusion; Hernia; Pleural_Thickening; Pneumothorax","Atelectasis; Pneumothorax; Pleural Effusion; Pleural Other"
+Focal_Lesion_Chronic_Change,0,0,"Emphysema; Fibrosis; Mass; Nodule",(not mapped)
+Cardiomegaly,0,0,Cardiomegaly,Cardiomegaly
+No_Finding,0,0,No Finding,No Finding
