@@ -113,7 +113,7 @@ for i, (fc, ec, lab) in enumerate([(STD_FC, STD_EC, 'standard CNN component'), (
     ax.add_patch(FancyBboxPatch((x, ly - 1.1), 3.2, 2.2, boxstyle="round,pad=0.1", fc=fc, ec=ec, lw=1.4))
     ax.text(x + 4.2, ly, lab, ha='left', va='center', fontsize=8, color=TXT)
 ax.text(37, 89.6, '', fontsize=8)
-ax.text(121.5, 5.2, 'Ablation models: auxiliary head\nremoved, α = 0', ha='left', va='center', fontsize=8, color=TXT, style='italic')
+ax.text(121.5, 5.2, 'Models without the head: auxiliary\nloss off (α = 0), head not trained', ha='left', va='center', fontsize=8, color=TXT, style='italic')
 
 plt.savefig('figure1.png', dpi=300, bbox_inches='tight', facecolor='white')
 plt.savefig('figure1.tif', dpi=300, bbox_inches='tight', facecolor='white', pil_kwargs={'compression': 'tiff_lzw'})
