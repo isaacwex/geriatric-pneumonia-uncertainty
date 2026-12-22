@@ -44,6 +44,7 @@ pip install -r requirements.txt
 jupyter notebook notebooks/03_evaluation_and_paired_tests.ipynb   # edit the paths in section 1
 python scripts/chexpert_overwrite_check.py --csv <CheXpert>/train.csv <CheXpert>/valid.csv --export <dataset root> --out chexpert_check
 ```
+Trained model weights: https://doi.org/10.5281/zenodo.25492098
 
 ## Licence
 
