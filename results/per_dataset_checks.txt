@@ -1,0 +1,85 @@
+Test images: 12,222 (paper: 12,220); pneumonia: 2,422 (paper: 2,421)
+
+Test images and pneumonia prevalence by source and view
+                     images  pneumonia  prevalence
+source      view                                  
+CheXpert    AP         7594       1891      0.2490
+            PA         1683        502      0.2983
+            Unknown       2          1      0.5000
+ChestX-ray8 AP         1183         15      0.0127
+            PA         1760         13      0.0074
+
+Label group by source
+source                                 CheXpert  ChestX-ray8
+group                                                       
+Cardiomegaly                               4186           94
+Focal_Lesion_Chronic_Change                   0          227
+No_Finding                                 1285         1385
+Pleural_Extrapulmonary_Volume_Disease      1281          901
+Pneumonia_Infectious                       2394           28
+Weakly_Supervised_Uncertain                 133          308
+
+ROC-AUC obtained from the dataset of origin alone (no image content): 0.6429
+
+===== final weights =====
+DenseNet121  with     pooled       n=12,222 pos=2,422  ROC-AUC 0.8296 (0.8199 to 0.8391)
+DenseNet121  with     CheXpert     n= 9,279 pos=2,394  ROC-AUC 0.7772 (0.7667 to 0.7882)
+DenseNet121  with     ChestX-ray8  n= 2,943 pos=   28  ROC-AUC 0.5699 (0.4609 to 0.6788)
+DenseNet121  without  pooled       n=12,222 pos=2,422  ROC-AUC 0.8231 (0.8126 to 0.8329)
+DenseNet121  without  CheXpert     n= 9,279 pos=2,394  ROC-AUC 0.7697 (0.7581 to 0.7810)
+DenseNet121  without  ChestX-ray8  n= 2,943 pos=   28  ROC-AUC 0.5949 (0.4799 to 0.7174)
+DenseNet121  with - without, CheXpert: dAUC +0.0074, DeLong p = 0.0575
+DenseNet121  with - without, ChestX-ray8: dAUC -0.0250, DeLong p = 0.6375
+ResNet50     with     pooled       n=12,222 pos=2,422  ROC-AUC 0.8384 (0.8289 to 0.8474)
+ResNet50     with     CheXpert     n= 9,279 pos=2,394  ROC-AUC 0.7852 (0.7744 to 0.7953)
+ResNet50     with     ChestX-ray8  n= 2,943 pos=   28  ROC-AUC 0.6297 (0.5152 to 0.7493)
+ResNet50     without  pooled       n=12,222 pos=2,422  ROC-AUC 0.8236 (0.8135 to 0.8344)
+ResNet50     without  CheXpert     n= 9,279 pos=2,394  ROC-AUC 0.7641 (0.7527 to 0.7746)
+ResNet50     without  ChestX-ray8  n= 2,943 pos=   28  ROC-AUC 0.6211 (0.4994 to 0.7424)
+ResNet50     with - without, CheXpert: dAUC +0.0211, DeLong p = 0.0000
+ResNet50     with - without, ChestX-ray8: dAUC +0.0086, DeLong p = 0.8393
+VGG19        with     pooled       n=12,222 pos=2,422  ROC-AUC 0.8227 (0.8123 to 0.8328)
+VGG19        with     CheXpert     n= 9,279 pos=2,394  ROC-AUC 0.7687 (0.7578 to 0.7792)
+VGG19        with     ChestX-ray8  n= 2,943 pos=   28  ROC-AUC 0.6143 (0.5086 to 0.7241)
+VGG19        without  pooled       n=12,222 pos=2,422  ROC-AUC 0.8224 (0.8125 to 0.8320)
+VGG19        without  CheXpert     n= 9,279 pos=2,394  ROC-AUC 0.7715 (0.7600 to 0.7818)
+VGG19        without  ChestX-ray8  n= 2,943 pos=   28  ROC-AUC 0.5903 (0.4902 to 0.6956)
+VGG19        with - without, CheXpert: dAUC -0.0028, DeLong p = 0.4906
+VGG19        with - without, ChestX-ray8: dAUC +0.0240, DeLong p = 0.5946
+
+===== best weights =====
+DenseNet121  with     pooled       n=12,222 pos=2,422  ROC-AUC 0.8439 (0.8342 to 0.8529)
+DenseNet121  with     CheXpert     n= 9,279 pos=2,394  ROC-AUC 0.7906 (0.7806 to 0.8007)
+DenseNet121  with     ChestX-ray8  n= 2,943 pos=   28  ROC-AUC 0.6222 (0.5233 to 0.7223)
+DenseNet121  without  pooled       n=12,222 pos=2,422  ROC-AUC 0.8459 (0.8365 to 0.8549)
+DenseNet121  without  CheXpert     n= 9,279 pos=2,394  ROC-AUC 0.7933 (0.7823 to 0.8037)
+DenseNet121  without  ChestX-ray8  n= 2,943 pos=   28  ROC-AUC 0.5802 (0.4662 to 0.7159)
+DenseNet121  with - without, CheXpert: dAUC -0.0028, DeLong p = 0.3663
+DenseNet121  with - without, ChestX-ray8: dAUC +0.0420, DeLong p = 0.4175
+ResNet50     with     pooled       n=12,222 pos=2,422  ROC-AUC 0.8449 (0.8359 to 0.8539)
+ResNet50     with     CheXpert     n= 9,279 pos=2,394  ROC-AUC 0.7909 (0.7807 to 0.8010)
+ResNet50     with     ChestX-ray8  n= 2,943 pos=   28  ROC-AUC 0.6017 (0.4844 to 0.7284)
+ResNet50     without  pooled       n=12,222 pos=2,422  ROC-AUC 0.8422 (0.8323 to 0.8516)
+ResNet50     without  CheXpert     n= 9,279 pos=2,394  ROC-AUC 0.7868 (0.7761 to 0.7969)
+ResNet50     without  ChestX-ray8  n= 2,943 pos=   28  ROC-AUC 0.6061 (0.5210 to 0.7085)
+ResNet50     with - without, CheXpert: dAUC +0.0041, DeLong p = 0.2300
+ResNet50     with - without, ChestX-ray8: dAUC -0.0044, DeLong p = 0.9383
+VGG19        with     pooled       n=12,222 pos=2,422  ROC-AUC 0.8472 (0.8375 to 0.8560)
+VGG19        with     CheXpert     n= 9,279 pos=2,394  ROC-AUC 0.7940 (0.7834 to 0.8040)
+VGG19        with     ChestX-ray8  n= 2,943 pos=   28  ROC-AUC 0.6514 (0.5764 to 0.7361)
+VGG19        without  pooled       n=12,222 pos=2,422  ROC-AUC 0.8445 (0.8353 to 0.8529)
+VGG19        without  CheXpert     n= 9,279 pos=2,394  ROC-AUC 0.7904 (0.7798 to 0.8003)
+VGG19        without  ChestX-ray8  n= 2,943 pos=   28  ROC-AUC 0.5412 (0.4213 to 0.6616)
+VGG19        with - without, CheXpert: dAUC +0.0035, DeLong p = 0.2556
+VGG19        with - without, ChestX-ray8: dAUC +0.1102, DeLong p = 0.0513
+
+===== Architecture comparisons, models with the head, final weights =====
+VGG19 vs ResNet50: dAUC -0.0157, Z = -4.633, p = 0.0000
+    McNemar at 0.4976 (re-evaluated F1-optimal threshold of VGG19): chi2 = 36.3556, p = 0.000000
+    McNemar at 0.5842 (threshold used in the paper of VGG19): chi2 = 13.7378, p = 0.000210
+VGG19 vs DenseNet121: dAUC -0.0069, Z = -1.960, p = 0.0500
+    McNemar at 0.4976 (re-evaluated F1-optimal threshold of VGG19): chi2 = 6.2593, p = 0.012354
+    McNemar at 0.5842 (threshold used in the paper of VGG19): chi2 = 3.0352, p = 0.081476
+ResNet50 vs DenseNet121: dAUC +0.0088, Z = 2.720, p = 0.0065
+    McNemar at 0.5916 (re-evaluated F1-optimal threshold of ResNet50): chi2 = 3.4954, p = 0.061541
+    McNemar at 0.5918 (threshold used in the paper of ResNet50): chi2 = 3.6723, p = 0.055323
