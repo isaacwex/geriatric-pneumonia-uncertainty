@@ -45,10 +45,10 @@ box(2, 44, 31, 41, 'Label construction', [
     'Dataset findings per image', '(ChestX-ray8 / CheXpert)', '',
     'Pneumonia present → y = 1, u = 1', '(takes priority over all findings)', '',
     'Pneumonia-mimicking opacity', '(ChestX-ray8: Consolidation, Edema,', 'Infiltration; CheXpert: Consolidation,', 'Edema) → y = 0, u = 2', '',
-    'All other groups → y = 0, u = 0'], PRO_FC, PRO_EC, badge='PROPOSED', ls=7.6)
+    'All other groups → y = 0, u = 0', '(CheXpert: these outrank opacity)'], PRO_FC, PRO_EC, badge='PROPOSED', ls=7.6)
 
 # input
-box(37, 70, 19, 15, 'Input image x', ['frontal CXR, age ≥ 65', '224 × 224, ImageNet norm.'], STD_FC, STD_EC, ls=7.6)
+box(37, 70, 19, 15, 'Input image x', ['frontal CXR, age ≥ 65', '224 × 224, ImageNet norm.'], STD_FC, STD_EC, ls=7.0)
 
 # backbone
 box(37, 41, 19, 25, 'CNN backbone', ['ImageNet-pretrained,', 'fine-tuned', '', 'DenseNet121 → f ∈ ℝ¹⁰²⁴',
@@ -59,15 +59,15 @@ arr(46.5, 70, 46.5, 66.6)
 # branch point
 ax.plot([56.6, 62], [53.5, 53.5], color='#333', lw=1.4, zorder=1)
 ax.add_patch(plt.Circle((62, 53.5), 0.8, color='#b03a2e', zorder=5))
-ax.text(62, 51.6, 'shared\nfeature f', ha='center', va='top', fontsize=7.2, color='#b03a2e')
+ax.text(63.2, 55.6, 'shared\nfeature f', ha='left', va='bottom', fontsize=7.2, color='#b03a2e')
 ax.plot([62, 62], [53.5, 77], color='#333', lw=1.4, zorder=1); arr(62, 77, 66, 77)
-ax.plot([62, 62], [53.5, 44.5], color='#333', lw=1.4, zorder=1); arr(62, 44.5, 66, 44.5, color=PRO_EC)
+ax.plot([62, 62], [53.5, 44.5], color='#333', lw=1.4, zorder=1); arr(62, 44.5, 65.3, 44.5, color=PRO_EC)
 
 # primary head (standard)
 box(66, 70, 30, 15, 'Primary head (pneumonia)', ['MLP → one logit z_p', 'the classifier that is evaluated'], STD_FC, STD_EC,
     badge='STANDARD', ls=7.6)
 # auxiliary head (proposed)
-box(66, 38.5, 30, 15, 'Auxiliary label-ambiguity head', ['MLP → three logits (z₀, z₁, z₂)', 'training only'], PRO_FC, PRO_EC,
+box(65.4, 38.5, 31, 15, 'Auxiliary label-ambiguity head', ['MLP → three logits (z₀, z₁, z₂)', 'training only'], PRO_FC, PRO_EC,
     badge='PROPOSED', ls=7.6, lw=2.0)
 
 # losses
@@ -99,9 +99,9 @@ box(21, 6, 17, 16, 'CNN backbone', ['trained weights', '→ f'], STD_FC, STD_EC,
 box(42, 14, 22, 12, 'Primary head', ['logit z_p'], STD_FC, STD_EC, ls=7.6)
 box(42, 2.2, 22, 9.5, 'Auxiliary head', ['discarded — not run'], '#f7f7f7', '#b5b5b5', ls=7.2, dashed=True, tcolor='#9a9a9a')
 ax.plot([43, 63], [3, 11.2], color='#b5b5b5', lw=1.2); ax.plot([43, 63], [11.2, 3], color='#b5b5b5', lw=1.2)
-box(68, 10, 22, 14, 'Pneumonia probability', ['p̂ = σ(z_p)'], INF_FC, INF_EC, ls=7.8)
+box(67.8, 10, 22.6, 14, 'Pneumonia probability', ['p̂ = σ(z_p)'], INF_FC, INF_EC, ls=7.8)
 box(94, 10, 24, 14, 'Decision', ['pneumonia if p̂ ≥ t', '(t: F1-optimal threshold)'], INF_FC, INF_EC, ls=7.6)
-arr(18.4, 14, 20.6, 14); arr(38.4, 14, 41.6, 19.5); arr(64.4, 19.5, 67.6, 18); arr(90.4, 18, 93.6, 18)
+arr(18.4, 14, 20.6, 14); arr(38.4, 14, 41.6, 19.5); arr(64.4, 19.5, 67.6, 18); arr(90.8, 18, 93.6, 18)
 ax.text(121.5, 25, 'Output: a pneumonia probability\nand decision only.\n\nNo uncertainty score is\nproduced; the auxiliary\nsoftmax is not calibrated\nand is never used.',
         ha='left', va='top', fontsize=7.4, color=TXT)
 
