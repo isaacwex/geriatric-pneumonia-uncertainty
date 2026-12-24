@@ -1,7 +1,0 @@
-head,A,B,dAUC,p
-with,DenseNet121,ResNet50,-0.0011,0.6174
-with,DenseNet121,VGG19,-0.0033,0.174
-with,ResNet50,VGG19,-0.0022,0.383
-without,DenseNet121,ResNet50,0.0037,0.1475
-without,DenseNet121,VGG19,0.0014,0.539
-without,ResNet50,VGG19,-0.0022,0.3718
