@@ -94,7 +94,7 @@ def run(src_root, dst_root, include_testing=False, workers=None):
     try:
         worst = _verify(pairs)
         print(f"Check on 200 random images: largest pixel difference after the training transform = {worst:.6f} "
-              f"({'identical' if worst == 0 else 'NOT identical - tell Claude'})")
+              f"({'identical' if worst == 0 else 'NOT identical - do not use this copy'})")
     except ImportError:
         print("torch/torchvision not installed here, so the identity check was skipped.")
     for split in SPLITS:
